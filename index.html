@@ -45,6 +45,25 @@ body{background:radial-gradient(ellipse 105% 270px at 50% -36px,#443055 0%,#271f
 @keyframes dayHighlight{from{transform:translateY(2px);filter:brightness(1.15)}to{transform:translateY(0);filter:brightness(1)}}
 }
 
+
+/* Atmosphere wallpaper – original artwork and typographic tributes, not official logos */
+.festival-atmosphere{position:relative;height:118px;overflow:hidden;margin-top:7px;border-radius:18px;border:1px solid #ac8b8057;background:radial-gradient(ellipse at 50% 100%,#734f6550,transparent 66%),linear-gradient(135deg,#221d31,#2c2440 52%,#182e39);isolation:isolate}
+.festival-atmosphere:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 24%,#ffc68a24,transparent 38%),radial-gradient(circle at 85% 65%,#86bcd329,transparent 38%);pointer-events:none}
+.festival-watermark{position:absolute;top:-62px;left:50%;width:232px;height:232px;transform:translateX(-50%);stroke:#e4c395;stroke-width:1.25;opacity:.19;pointer-events:none}
+.thai-skyline{position:absolute;inset:auto 0 0;display:flex;justify-content:center;pointer-events:none}
+.thai-skyline svg{width:min(100%,430px);height:70px;stroke:#d9a979;stroke-width:1.2;opacity:.25}
+.artist-cloud{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;column-gap:7px;padding:5px 9px 12px;pointer-events:none;direction:ltr}
+.artist-word{font-size:clamp(.55rem,2.1vw,.77rem);font-weight:850;line-height:1.15;letter-spacing:.045em;text-align:center;color:#f8e9dbb8;text-shadow:0 1px 6px #070913e0;white-space:nowrap;max-width:100%}
+.artist-word--a{grid-column:1;grid-row:1;letter-spacing:.17em}
+.artist-word--b{grid-column:3;grid-row:1}
+.artist-word--c{grid-column:1 / 3;grid-row:2}
+.artist-word--d{grid-column:3;grid-row:2;letter-spacing:.12em}
+.artist-word--e{grid-column:1;grid-row:3}
+.artist-word--f{grid-column:2;grid-row:3;letter-spacing:.12em}
+.artist-word--g{grid-column:3;grid-row:3}
+@media(min-width:520px){.festival-atmosphere{height:130px}.artist-word{font-size:.78rem}}
+@media(max-width:355px){.artist-word{font-size:.51rem;letter-spacing:0}.artist-word--a,.artist-word--d{letter-spacing:.07em}}
+
 </style>
 </head>
 <body>
@@ -52,7 +71,28 @@ body{background:radial-gradient(ellipse 105% 270px at 50% -36px,#443055 0%,#271f
  <div class="mast"><div class="eyebrow">MY FESTIVAL · UNOFFICIAL</div><button class="lang" id="lang" type="button">עברית</button></div>
  <div class="title-line"><div class="festival-crest" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7C19 17 10 15 6 20c1 8 9 13 18 9 9 4 17-1 18-9-4-5-13-3-18-13Z"/><path d="M24 13v24M16 23c5-4 11-4 16 0M19 34h10"/><path d="M13 10 16 7M35 10l-3-3"/></svg></div><h1 class="heading">Tomorrowland<br>Thailand 2026</h1></div><div class="subtitle">11–13 DECEMBER · WISDOM VALLEY</div>
  <div class="festival-ornament" aria-hidden="true">✦ THE MAGIC OF MUSIC ✦</div>
- <div class="artist-tributes" aria-label="Tribute to favorite electronic artists"><span class="artist-tribute"><span class="artist-mark" aria-hidden="true">△▽</span> AVICII</span><span class="artist-tribute"><span class="artist-mark" aria-hidden="true">✕</span> GARRIX</span><span class="artist-tribute"><span class="artist-mark" aria-hidden="true">●●●</span> SHM</span></div>
+ <div class="festival-atmosphere" aria-hidden="true">
+   <svg class="festival-watermark" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <circle cx="130" cy="130" r="107"/><circle cx="130" cy="130" r="89"/><circle cx="130" cy="130" r="65"/>
+     <path d="M130 23v214M23 130h214M54 54l152 152M206 54 54 206"/>
+     <path d="M130 64l52 66-52 66-52-66 52-66Z"/><path d="M104 130c0-14 12-26 26-26s26 12 26 26-12 26-26 26-26-12-26-26Z"/>
+     <path d="M130 114v32m-16-16h32"/><path d="M130 6l7 17h-14l7-17ZM130 254l-7-17h14l-7 17Z"/>
+   </svg>
+   <div class="thai-skyline">
+     <svg viewBox="0 0 430 72" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <path d="M0 66h430M20 66V54h38v12m-32-12 13-12 13 12m-26-13h26m-13-2V29m-3 0 3-9 3 9m-12 37V58h19v8M74 66V49h65v17M81 49l25-14 26 14m-32-14 6-19 6 19m-13-19 7-11 7 11M94 66V53h26v13M169 66V50h72v16m-66-16 30-18 30 18m-39-18 9-23 9 23m-11-23 2-8 2 8m-21 57V54h39v12M266 66V47h57v19m-50-19 22-14 22 14m-29-14 7-14 7 14m-17 33V53h20v13M350 66V50h63v16m-56-16 24-15 25 15m-31-15 6-20 6 20m-18 31V55h24v11" />
+     </svg>
+   </div>
+   <div class="artist-cloud">
+     <span class="artist-word artist-word--a">AVICII</span>
+     <span class="artist-word artist-word--b">MARTIN GARRIX</span>
+     <span class="artist-word artist-word--c">SWEDISH HOUSE MAFIA</span>
+     <span class="artist-word artist-word--d">ALESSO</span>
+     <span class="artist-word artist-word--e">THIRD PARTY</span>
+     <span class="artist-word artist-word--f">HALŌ</span>
+     <span class="artist-word artist-word--g">DUBVISION</span>
+   </div>
+ </div>
  <div class="section-head"><span id="timezone" class="status">Thailand time</span><span id="offlineStatus" class="status"><span class="dot" id="statusDot"></span><span id="statusText">Offline check pending</span></span></div>
  <section id="hero" class="card hero" aria-live="off"></section>
  <section id="days" class="days" aria-label="Festival days"></section>
