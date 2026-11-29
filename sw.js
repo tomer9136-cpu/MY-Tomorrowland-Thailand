@@ -1,7 +1,7 @@
 // Offline-first app shell. Normalize Cloudflare redirect responses for iOS Safari.
-const CACHE = 'festival-v8';
+const CACHE = 'festival-v9';
 const SHELL = new URL('./__offline_shell__', self.registration.scope).href;
-const ASSETS = ['./manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
+const ASSETS = ['./festival-collage.svg','./manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
