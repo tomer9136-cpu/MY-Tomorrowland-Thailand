@@ -64,35 +64,19 @@ body{background:radial-gradient(ellipse 105% 270px at 50% -36px,#443055 0%,#271f
 @media(min-width:520px){.festival-atmosphere{height:130px}.artist-word{font-size:.78rem}}
 @media(max-width:355px){.artist-word{font-size:.51rem;letter-spacing:0}.artist-word--a,.artist-word--d{letter-spacing:.07em}}
 
+
+/* Mobile festival banner using the supplied original artist artwork */
+.festival-atmosphere.festival-collage{display:block;position:relative;width:100%;height:auto;aspect-ratio:720/380;padding:0;margin-top:12px;border:1px solid #af8a7465;border-radius:18px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#58415f,#30233e 58%,#1b2837);box-shadow:inset 0 0 34px #d9b17622,0 7px 24px #080b1640}
+.festival-collage img{position:relative;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+@media(max-width:390px){.festival-atmosphere.festival-collage{margin-top:10px;border-radius:14px}}
 </style>
 </head>
 <body>
 <main class="wrap">
  <div class="mast"><div class="eyebrow">MY FESTIVAL · UNOFFICIAL</div><button class="lang" id="lang" type="button">עברית</button></div>
- <div class="title-line"><div class="festival-crest" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7C19 17 10 15 6 20c1 8 9 13 18 9 9 4 17-1 18-9-4-5-13-3-18-13Z"/><path d="M24 13v24M16 23c5-4 11-4 16 0M19 34h10"/><path d="M13 10 16 7M35 10l-3-3"/></svg></div><h1 class="heading">Tomorrowland<br>Thailand 2026</h1></div><div class="subtitle">11–13 DECEMBER · WISDOM VALLEY</div>
+ <h1 class="heading">Tomorrowland<br>Thailand 2026</h1><div class="subtitle">11–13 DECEMBER · WISDOM VALLEY</div>
  <div class="festival-ornament" aria-hidden="true">✦ THE MAGIC OF MUSIC ✦</div>
- <div class="festival-atmosphere" aria-hidden="true">
-   <svg class="festival-watermark" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-     <circle cx="130" cy="130" r="107"/><circle cx="130" cy="130" r="89"/><circle cx="130" cy="130" r="65"/>
-     <path d="M130 23v214M23 130h214M54 54l152 152M206 54 54 206"/>
-     <path d="M130 64l52 66-52 66-52-66 52-66Z"/><path d="M104 130c0-14 12-26 26-26s26 12 26 26-12 26-26 26-26-12-26-26Z"/>
-     <path d="M130 114v32m-16-16h32"/><path d="M130 6l7 17h-14l7-17ZM130 254l-7-17h14l-7 17Z"/>
-   </svg>
-   <div class="thai-skyline">
-     <svg viewBox="0 0 430 72" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-       <path d="M0 66h430M20 66V54h38v12m-32-12 13-12 13 12m-26-13h26m-13-2V29m-3 0 3-9 3 9m-12 37V58h19v8M74 66V49h65v17M81 49l25-14 26 14m-32-14 6-19 6 19m-13-19 7-11 7 11M94 66V53h26v13M169 66V50h72v16m-66-16 30-18 30 18m-39-18 9-23 9 23m-11-23 2-8 2 8m-21 57V54h39v12M266 66V47h57v19m-50-19 22-14 22 14m-29-14 7-14 7 14m-17 33V53h20v13M350 66V50h63v16m-56-16 24-15 25 15m-31-15 6-20 6 20m-18 31V55h24v11" />
-     </svg>
-   </div>
-   <div class="artist-cloud">
-     <span class="artist-word artist-word--a">AVICII</span>
-     <span class="artist-word artist-word--b">MARTIN GARRIX</span>
-     <span class="artist-word artist-word--c">SWEDISH HOUSE MAFIA</span>
-     <span class="artist-word artist-word--d">ALESSO</span>
-     <span class="artist-word artist-word--e">THIRD PARTY</span>
-     <span class="artist-word artist-word--f">HALŌ</span>
-     <span class="artist-word artist-word--g">DUBVISION</span>
-   </div>
- </div>
+ <div class="festival-atmosphere festival-collage" aria-hidden="true"><img src="./festival-collage.svg" alt="" width="720" height="380" draggable="false"></div>
  <div class="section-head"><span id="timezone" class="status">Thailand time</span><span id="offlineStatus" class="status"><span class="dot" id="statusDot"></span><span id="statusText">Offline check pending</span></span></div>
  <section id="hero" class="card hero" aria-live="off"></section>
  <section id="days" class="days" aria-label="Festival days"></section>
@@ -148,7 +132,7 @@ $('#content').innerHTML=html;tick();if(tab==='all')renderList();}
 function renderList(){let el=$('#lineupResult');if(!el)return;const items=sets.filter(x=>x.d===day&&x.n.toLocaleLowerCase().includes(search.toLocaleLowerCase())&&(!stageFilter||x.s===Number(stageFilter))&&(priorityFilter==='all'||String(saved[x.id]||0)===priorityFilter)).sort((a,b)=>a.start-b.start||a.s-b.s);el.innerHTML=listHeader(items,false)+`<div class="stack">${items.length?items.map(card).join(''):`<div class="empty">${tt('No matches. Try a different filter.','לא נמצאו תוצאות. נסו לשנות את הסינון.')}</div>`}</div>`;}
 async function sharePlan(){const lines=planned().sort((a,b)=>a.d-b.d||a.start-b.start).map(x=>`${11+x.d}/12 ${tim(x.start)}–${tim(x.end)} · ${x.n} · ${stages[x.s]} · ${saved[x.id]===2?tt('Must','חובה'):tt('Maybe','אולי')}`);const content=lines.join('\n')||tt('No sets selected','לא נבחרו סטים');try{if(navigator.share){await navigator.share({title:'My Festival Thailand',text:content});}else if(navigator.clipboard){await navigator.clipboard.writeText(content);alert(tt('Plan copied to clipboard','הלו״ז הועתק'));}else{const a=document.createElement('a');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='my-festival.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}catch(e){if(e.name!=='AbortError')alert(tt('Sharing unavailable on this device','השיתוף אינו זמין במכשיר הזה'));}}
 async function installApp(){if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}else alert(tt('Open in Chrome and use ⋮ → Install app / Add to Home screen.','פתחו בכרום ובחרו ⋮ ← התקנת אפליקציה / הוספה למסך הבית.'));}
-async function checkOffline(){try{const cache=await caches.open('festival-v8');const shell=await cache.match(new URL('./__offline_shell__',location.href).href);const ready=!!shell&&!!navigator.serviceWorker.controller;$('#statusDot').classList.toggle('ready',ready);$('#statusText').textContent=ready?tt('Offline files saved','קובצי אופליין נשמרו'):tt('Offline not verified','אופליין לא אומת');}catch{$('#statusText').textContent=tt('Offline not verified','אופליין לא אומת');}}
+async function checkOffline(){try{const cache=await caches.open('festival-v9');const shell=await cache.match(new URL('./__offline_shell__',location.href).href);const ready=!!shell&&!!navigator.serviceWorker.controller;$('#statusDot').classList.toggle('ready',ready);$('#statusText').textContent=ready?tt('Offline files saved','קובצי אופליין נשמרו'):tt('Offline not verified','אופליין לא אומת');}catch{$('#statusText').textContent=tt('Offline not verified','אופליין לא אומת');}}
 document.addEventListener('click',e=>{const pick=e.target.closest('[data-priority]');if(pick){setPriority(pick.dataset.id,Number(pick.dataset.priority));return;}const nav=e.target.closest('[data-tab]');if(nav){changeTab(nav.dataset.tab);return;}const d=e.target.closest('[data-day]');if(d){changeDay(Number(d.dataset.day));return;}const jump=e.target.closest('[data-jump]');if(jump){changeTab(jump.dataset.jump);return;}if(e.target.closest('#share'))sharePlan();if(e.target.closest('#install'))installApp();});document.addEventListener('input',e=>{if(e.target.id==='search'){const caret=e.target.selectionStart;search=e.target.value;renderList();}});document.addEventListener('change',e=>{if(e.target.id==='stageFilter'){stageFilter=e.target.value;renderList();}if(e.target.id==='priorityFilter'){priorityFilter=e.target.value;renderList();}});$('#lang').addEventListener('click',()=>{he=!he;persist();render();checkOffline();});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});render();setInterval(tick,1000);setInterval(()=>{if(tab==='home')render();},60000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(checkOffline).catch(checkOffline);navigator.serviceWorker.addEventListener('controllerchange',checkOffline);}setTimeout(checkOffline,3500);
 </script>
 </body></html>
